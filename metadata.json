@@ -1,0 +1,6 @@
+{
+  "name": "HAYYE",
+  "description": "Saúde integrativa. Vida plena. Loja de suplementos, indicações, acompanhamento e conteúdos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

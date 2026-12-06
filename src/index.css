@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hayye-forest: #163A2B;
+    --hayye-medium: #24533F;
+    --hayye-gold: #C9A35A;
+    --hayye-gold-light: #D9B872;
+    --hayye-gold-dark: #B98E45;
+    --hayye-cream: #F6EFE3;
+    --hayye-paper: #FBF8F2;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #EFE8DB;
+    color: #163A2B;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+/* Custom utility classes matching HAYYE visual constitution */
+.hayye-card {
+  background-color: #F6EFE3;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px -6px rgba(22, 58, 43, 0.08);
+}
+
+.hayye-surface {
+  background-color: #FBF8F2;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px -6px rgba(22, 58, 43, 0.06);
+}
+
+.hayye-btn-gold {
+  background: linear-gradient(135deg, #D9B872 0%, #B98E45 100%);
+  color: #163A2B;
+}
+
+.hayye-btn-gold:hover {
+  filter: brightness(1.03);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area bottom padding for iOS standalone mode */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
