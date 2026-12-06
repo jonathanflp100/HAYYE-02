@@ -19,7 +19,7 @@ import { supabase } from '@/src/lib/supabase';
 import { formatDateBR } from '@/src/lib/format';
 import { useAuth } from '@/src/hooks/useAuth';
 import { useToast } from '@/src/hooks/useToast';
-import type { Address } from '@/src/types';
+import type { Address, NotificationPrefs } from '@/src/types';
 import { AppShell } from '@/src/components/AppShell';
 import { ListSkeleton } from '@/src/components/StateBlocks';
 
@@ -30,6 +30,24 @@ const ROLE_LABELS: Record<string, string> = {
 };
 
 const NOTIF_PREF_KEY = 'hayye_notif_prefs';
+
+const DEFAULT_NOTIF_PREFS: NotificationPrefs = {
+  pedidos: true,
+  comissoes: true,
+  conteudos: true,
+  promocoes: false,
+};
+
+function normalizeNotifPrefs(
+  raw?: Partial<NotificationPrefs> | null
+): NotificationPrefs {
+  return {
+    pedidos: raw?.pedidos ?? DEFAULT_NOTIF_PREFS.pedidos,
+    comissoes: raw?.comissoes ?? DEFAULT_NOTIF_PREFS.comissoes,
+    conteudos: raw?.conteudos ?? DEFAULT_NOTIF_PREFS.conteudos,
+    promocoes: raw?.promocoes ?? DEFAULT_NOTIF_PREFS.promocoes,
+  };
+}
 
 export function ProfilePage() {
   const navigate = useNavigate();
@@ -59,15 +77,31 @@ export function ProfilePage() {
   const [docFile, setDocFile] = useState<File | null>(null);
   const [submittingProf, setSubmittingProf] = useState(false);
 
-  // Notification preferences
-  const [notifPrefs, setNotifPrefs] = useState(() => {
+  // Notification preferences (profiles.notification_prefs + localStorage cache)
+  const [notifPrefs, setNotifPrefs] = useState<NotificationPrefs>(() => {
+    if (profile?.notification_prefs) {
+      return normalizeNotifPrefs(profile.notification_prefs);
+    }
     try {
       const saved = localStorage.getItem(NOTIF_PREF_KEY);
-      return saved ? JSON.parse(saved) : { orders: true, contents: true };
+      return saved ? normalizeNotifPrefs(JSON.parse(saved)) : DEFAULT_NOTIF_PREFS;
     } catch {
-      return { orders: true, contents: true };
+      return DEFAULT_NOTIF_PREFS;
     }
   });
+  const [savingPrefKey, setSavingPrefKey] = useState<keyof NotificationPrefs | null>(null);
+
+  useEffect(() => {
+    if (profile?.notification_prefs) {
+      const synced = normalizeNotifPrefs(profile.notification_prefs);
+      setNotifPrefs(synced);
+      try {
+        localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(synced));
+      } catch {
+        // Ignore storage error
+      }
+    }
+  }, [profile?.notification_prefs]);
 
   const loadAddresses = useCallback(async () => {
     if (!supabase || !user?.id) return;
@@ -215,15 +249,43 @@ export function ProfilePage() {
     }
   };
 
-  const togglePref = (key: 'orders' | 'contents') => {
-    const next = { ...notifPrefs, [key]: !notifPrefs[key] };
+  const togglePref = async (key: keyof NotificationPrefs) => {
+    if (!supabase || !user?.id) return;
+    const prev = notifPrefs;
+    const next: NotificationPrefs = { ...notifPrefs, [key]: !notifPrefs[key] };
     setNotifPrefs(next);
+    setSavingPrefKey(key);
     try {
       localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(next));
     } catch {
       // Ignore storage error
     }
-    toast.info('Preferência atualizada.');
+
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ notification_prefs: next })
+        .eq('id', user.id);
+
+      if (error) {
+        setNotifPrefs(prev);
+        try {
+          localStorage.setItem(NOTIF_PREF_KEY, JSON.stringify(prev));
+        } catch {
+          // Ignore storage error
+        }
+        toast.error('Não foi possível salvar suas preferências.');
+        return;
+      }
+
+      await refreshProfile();
+      toast.success('Preferência atualizada.');
+    } catch {
+      setNotifPrefs(prev);
+      toast.error('Erro ao atualizar preferência.');
+    } finally {
+      setSavingPrefKey(null);
+    }
   };
 
   const handleSignOut = async () => {
@@ -583,17 +645,39 @@ export function ProfilePage() {
             <span>Atualizações de pedidos e entregas</span>
             <input
               type="checkbox"
-              checked={notifPrefs.orders}
-              onChange={() => togglePref('orders')}
+              disabled={savingPrefKey === 'pedidos'}
+              checked={notifPrefs.pedidos}
+              onChange={() => togglePref('pedidos')}
               className="h-4 w-4 accent-[#163A2B]"
             />
           </label>
           <label className="flex items-center justify-between gap-3 py-1 text-xs text-[#163A2B] cursor-pointer">
-            <span>Novos conteúdos e lançamentos HAYYE</span>
+            <span>Indicações e comissões</span>
             <input
               type="checkbox"
-              checked={notifPrefs.contents}
-              onChange={() => togglePref('contents')}
+              disabled={savingPrefKey === 'comissoes'}
+              checked={notifPrefs.comissoes}
+              onChange={() => togglePref('comissoes')}
+              className="h-4 w-4 accent-[#163A2B]"
+            />
+          </label>
+          <label className="flex items-center justify-between gap-3 py-1 text-xs text-[#163A2B] cursor-pointer">
+            <span>Novos conteúdos e lançamentos</span>
+            <input
+              type="checkbox"
+              disabled={savingPrefKey === 'conteudos'}
+              checked={notifPrefs.conteudos}
+              onChange={() => togglePref('conteudos')}
+              className="h-4 w-4 accent-[#163A2B]"
+            />
+          </label>
+          <label className="flex items-center justify-between gap-3 py-1 text-xs text-[#163A2B] cursor-pointer">
+            <span>Promoções e campanhas especiais</span>
+            <input
+              type="checkbox"
+              disabled={savingPrefKey === 'promocoes'}
+              checked={notifPrefs.promocoes}
+              onChange={() => togglePref('promocoes')}
               className="h-4 w-4 accent-[#163A2B]"
             />
           </label>

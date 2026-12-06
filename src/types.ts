@@ -11,6 +11,13 @@ export type OrderStatus =
   | 'cancelado'
   | 'devolvido';
 
+export interface NotificationPrefs {
+  pedidos: boolean;
+  comissoes: boolean;
+  conteudos: boolean;
+  promocoes: boolean;
+}
+
 export interface Profile {
   id: string;
   full_name: string | null;
@@ -25,6 +32,7 @@ export interface Profile {
   referred_by: string | null;
   is_admin: boolean;
   account_status: string | null;
+  notification_prefs?: Partial<NotificationPrefs> | null;
   created_at: string;
 }
 
