@@ -1,7 +1,13 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? '';
-const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ?? '';
+const DEFAULT_SUPABASE_URL = 'https://ooojecwymqbwctomndxi.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_6AyIfEozqrY23UQZ7vkR1w_P5h0NrfY';
+
+const envUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+const envAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
+
+const supabaseUrl = envUrl || DEFAULT_SUPABASE_URL;
+const supabaseAnonKey = envAnonKey || DEFAULT_SUPABASE_ANON_KEY;
 
 export const missingSupabaseVars: string[] = [];
 if (!supabaseUrl || supabaseUrl.includes('seu-projeto.supabase.co')) {
