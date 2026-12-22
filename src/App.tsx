@@ -23,6 +23,7 @@ import { OrdersPage } from '@/src/pages/OrdersPage';
 import { MorePage } from '@/src/pages/MorePage';
 import { ProfilePage } from '@/src/pages/ProfilePage';
 import { ComingSoonPage } from '@/src/pages/ComingSoonPage';
+import { ReferralsPage } from '@/src/pages/ReferralsPage';
 import { HelpPage } from '@/src/pages/HelpPage';
 
 function ReferralCapture() {
@@ -70,7 +71,7 @@ export default function App() {
                 <Route path="/carrinho" element={<CartPage />} />
                 <Route path="/checkout" element={<CheckoutPage />} />
                 <Route path="/pedidos" element={<OrdersPage />} />
-                <Route path="/indicacoes" element={<ComingSoonPage section="indicacoes" />} />
+                <Route path="/indicacoes" element={<ReferralsPage />} />
                 <Route path="/mais" element={<MorePage />} />
                 <Route path="/perfil" element={<ProfilePage />} />
                 <Route path="/rewards" element={<ComingSoonPage section="rewards" />} />
