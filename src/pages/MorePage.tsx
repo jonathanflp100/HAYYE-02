@@ -4,6 +4,7 @@ import {
   Award,
   BookOpen,
   ChevronRight,
+  GraduationCap,
   HeartPulse,
   HelpCircle,
   MessageCircleHeart,
@@ -32,6 +33,12 @@ export function MorePage() {
           },
         ]
       : []),
+    {
+      to: '/academy',
+      label: 'Academy',
+      subtitle: 'Cursos e formações em saúde integrativa',
+      icon: GraduationCap,
+    },
     {
       to: '/conteudos',
       label: 'Conteúdos',

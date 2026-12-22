@@ -6,7 +6,7 @@ import { formatBRL, isSafeHttpUrl } from '@/src/lib/format';
 import { useAuth } from '@/src/hooks/useAuth';
 import { useCart } from '@/src/hooks/useCart';
 import { useToast } from '@/src/hooks/useToast';
-import type { Address, CatalogProduct } from '@/src/types';
+import type { Address, CatalogProduct, CourseSummary } from '@/src/types';
 import { AppShell } from '@/src/components/AppShell';
 import { EmptyState, ListSkeleton } from '@/src/components/StateBlocks';
 
@@ -38,6 +38,7 @@ export function CheckoutPage() {
   const [receivedOrder, setReceivedOrder] = useState<{
     orderNumber: string;
     total: number;
+    hasCourse?: boolean;
   } | null>(null);
 
   const loadData = useCallback(async () => {
@@ -171,6 +172,18 @@ export function CheckoutPage() {
       const orderId: string = result?.order_id;
       const serverTotal: number = Number(result?.total ?? 0);
 
+      let hasCourse = false;
+      try {
+        const { data: coursesData } = await supabase.rpc('my_courses');
+        const coursesList = Array.isArray(coursesData) ? (coursesData as CourseSummary[]) : [];
+        const courseProductIds = new Set(
+          coursesList.map((c) => c.product_id).filter((id): id is string => Boolean(id))
+        );
+        hasCourse = items.some((i) => courseProductIds.has(i.product_id));
+      } catch {
+        hasCourse = false;
+      }
+
       clearCart();
 
       // Lookup order number if available
@@ -206,6 +219,7 @@ export function CheckoutPage() {
       setReceivedOrder({
         orderNumber: displayNumber,
         total: serverTotal,
+        hasCourse,
       });
       toast.success('Pedido registrado!');
     } catch {
@@ -234,6 +248,13 @@ export function CheckoutPage() {
               {formatBRL(receivedOrder.total)}
             </p>
           </div>
+          {receivedOrder.hasCourse && (
+            <div className="mt-4 rounded-2xl border border-[#C9A35A]/45 bg-[#F6EFE3] p-4 text-left">
+              <p className="text-xs font-medium leading-relaxed text-[#163A2B]">
+                Seu acesso de aluno e o preço profissional são liberados assim que o pagamento for confirmado.
+              </p>
+            </div>
+          )}
           <div className="mt-6 space-y-2.5">
             <Link
               to="/pedidos"

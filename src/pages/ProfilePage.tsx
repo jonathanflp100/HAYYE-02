@@ -404,13 +404,21 @@ export function ProfilePage() {
               </p>
 
               {!showProfForm ? (
-                <button
-                  type="button"
-                  onClick={() => setShowProfForm(true)}
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#163A2B] text-xs font-semibold text-[#FBF8F2] transition hover:bg-[#24533F]"
-                >
-                  Sou profissional de saúde
-                </button>
+                <div className="space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowProfForm(true)}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-[#163A2B] text-xs font-semibold text-[#FBF8F2] transition hover:bg-[#24533F]"
+                  >
+                    Já sou aluno(a) da Dra. Maryanne
+                  </button>
+                  <Link
+                    to="/academy"
+                    className="flex h-11 w-full items-center justify-center rounded-2xl border border-[#163A2B]/20 bg-[#FBF8F2] px-3 text-center text-xs font-semibold text-[#163A2B] transition hover:border-[#C9A35A] hover:bg-[#F6EFE3]"
+                  >
+                    Ainda não sou aluno(a): conhecer os cursos
+                  </Link>
+                </div>
               ) : (
                 <form onSubmit={handleProfessionalSubmit} className="space-y-3 pt-1">
                   <div>

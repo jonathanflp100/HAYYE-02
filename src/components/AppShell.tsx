@@ -124,6 +124,7 @@ export function AppShell({
                       '/perfil',
                       '/pedidos',
                       '/rewards',
+                      '/academy',
                       '/conteudos',
                       '/assistente',
                       '/hayye-care',

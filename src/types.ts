@@ -168,3 +168,193 @@ export interface CommissionPayout {
   paid_at?: string | null;
 }
 
+export type RewardsTier = 'bronze' | 'prata' | 'ouro' | 'diamante';
+
+export type RewardsPillarKey = 'compras' | 'indicacoes' | 'recompras';
+
+export interface RewardsPillar {
+  key: RewardsPillarKey;
+  label: string;
+  value: number;
+  target: number;
+  percent: number;
+}
+
+export interface RewardsProgress {
+  campaign_name: string | null;
+  period_start: string | null;
+  period_end: string | null;
+  current_tier: string | null;
+  next_tier: string | null;
+  overall_percent: number;
+  pillars: RewardsPillar[];
+}
+
+export interface Achievement {
+  id: string;
+  name?: string | null;
+  title?: string | null;
+  description?: string | null;
+  criteria?: string | Record<string, unknown> | null;
+  criteria_text?: string | null;
+  criteria_label?: string | null;
+  criterion?: string | null;
+  requirement?: string | null;
+  metric?: string | null;
+  target?: number | null;
+  threshold?: number | null;
+  icon?: string | null;
+  badge_color?: string | null;
+  tier?: string | null;
+  sort_order?: number | null;
+}
+
+export interface UserAchievement {
+  id?: string;
+  achievement_id: string;
+  user_id?: string;
+  earned_at?: string | null;
+  unlocked_at?: string | null;
+  created_at?: string | null;
+}
+
+export type RewardDeliveryMode = 'resgate' | 'campanha';
+
+export interface RewardItem {
+  id: string;
+  name?: string | null;
+  title?: string | null;
+  description?: string | null;
+  image_url?: string | null;
+  image?: string | null;
+  images?: string[] | null;
+  min_tier?: string | null;
+  delivery_mode?: RewardDeliveryMode | string | null;
+  kind?: string | null;
+  stock?: number | null;
+  is_active?: boolean | null;
+  active?: boolean | null;
+}
+
+export interface RewardRedemption {
+  id?: string;
+  reward_id?: string | null;
+  reward_name?: string | null;
+  status?: string | null;
+  created_at?: string | null;
+  requested_at?: string | null;
+  updated_at?: string | null;
+  rewards?: { name?: string | null; title?: string | null } | null;
+}
+
+export interface PublicCampaign {
+  id?: string;
+  name?: string | null;
+  title?: string | null;
+  description?: string | null;
+  subtitle?: string | null;
+  banner_url?: string | null;
+  banner?: string | null;
+  image_url?: string | null;
+  period_start?: string | null;
+  period_end?: string | null;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
+}
+
+export interface CampaignHistoryEntry {
+  id?: string;
+  campaign_id?: string | null;
+  campaign_name?: string | null;
+  name?: string | null;
+  title?: string | null;
+  period_start?: string | null;
+  period_end?: string | null;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  final_tier?: string | null;
+  tier?: string | null;
+  level?: string | null;
+  ranking?: number | null;
+  rank?: number | null;
+  position?: number | null;
+  overall_percent?: number | null;
+  purchases_total?: number | null;
+  total_compras?: number | null;
+  compras?: number | null;
+  referrals_count?: number | null;
+  new_buyers?: number | null;
+  buyers?: number | null;
+  indicacoes?: number | null;
+  repurchases_count?: number | null;
+  recompras?: number | null;
+  metrics?: Record<string, number> | null;
+}
+
+export type CourseLockReason = 'nivel' | 'compra' | 'nivel_ou_compra' | string | null;
+
+export interface CourseSummary {
+  id: string;
+  title: string;
+  slug: string;
+  subtitle: string | null;
+  cover_url: string | null;
+  instructor_name: string | null;
+  category: string | null;
+  unlocked: boolean;
+  lock_reason: CourseLockReason;
+  min_tier_name: string | null;
+  price: number | null;
+  product_id: string | null;
+  lessons_total: number;
+  lessons_done: number;
+}
+
+export interface CourseLesson {
+  id: string;
+  title: string;
+  description?: string | null;
+  duration_minutes?: number | null;
+  duration_seconds?: number | null;
+  duration?: string | number | null;
+  video_url: string | null;
+  material_url: string | null;
+  is_preview: boolean;
+  completed?: boolean;
+  is_completed?: boolean;
+  done?: boolean;
+  sort_order?: number | null;
+}
+
+export interface CourseModule {
+  id: string;
+  title: string;
+  description?: string | null;
+  sort_order?: number | null;
+  lessons: CourseLesson[];
+}
+
+export interface CourseDetail {
+  id: string;
+  title: string;
+  slug?: string | null;
+  subtitle?: string | null;
+  description?: string | null;
+  cover_url?: string | null;
+  instructor_name?: string | null;
+  category?: string | null;
+  unlocked?: boolean;
+  lock_reason?: CourseLockReason;
+  min_tier_name?: string | null;
+  price?: number | null;
+  product_id?: string | null;
+  lessons_total?: number;
+  lessons_done?: number;
+  modules: CourseModule[];
+}
+
+
+
+

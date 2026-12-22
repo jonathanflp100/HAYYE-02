@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  GraduationCap,
   Package,
   Share2,
   ShoppingBag,
@@ -207,6 +208,26 @@ export function HomePage() {
             Atalhos
           </h2>
           <div className="grid grid-cols-2 gap-3">
+            {profile?.role === 'profissional' && (
+              <Link
+                to="/academy"
+                className="hayye-card col-span-2 flex items-center justify-between gap-3 p-4 transition hover:shadow-md active:scale-[0.99]"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#163A2B] text-[#D9B872]">
+                    <GraduationCap className="h-5 w-5 stroke-[1.6]" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#163A2B]">HAYYE Academy</p>
+                    <p className="text-[11px] text-[#24533F] truncate">
+                      Cursos e formações para profissionais
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#163A2B]/60" />
+              </Link>
+            )}
+
             <Link
               to="/loja"
               className="hayye-card flex items-center gap-3 p-4 transition hover:shadow-md active:scale-[0.98]"

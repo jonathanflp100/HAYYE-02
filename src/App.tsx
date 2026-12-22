@@ -24,6 +24,9 @@ import { MorePage } from '@/src/pages/MorePage';
 import { ProfilePage } from '@/src/pages/ProfilePage';
 import { ComingSoonPage } from '@/src/pages/ComingSoonPage';
 import { ReferralsPage } from '@/src/pages/ReferralsPage';
+import { RewardsPage } from '@/src/pages/RewardsPage';
+import { AcademyPage } from '@/src/pages/AcademyPage';
+import { CourseDetailPage } from '@/src/pages/CourseDetailPage';
 import { HelpPage } from '@/src/pages/HelpPage';
 
 function ReferralCapture() {
@@ -74,7 +77,9 @@ export default function App() {
                 <Route path="/indicacoes" element={<ReferralsPage />} />
                 <Route path="/mais" element={<MorePage />} />
                 <Route path="/perfil" element={<ProfilePage />} />
-                <Route path="/rewards" element={<ComingSoonPage section="rewards" />} />
+                <Route path="/rewards" element={<RewardsPage />} />
+                <Route path="/academy" element={<AcademyPage />} />
+                <Route path="/academy/:courseId" element={<CourseDetailPage />} />
                 <Route path="/conteudos" element={<ComingSoonPage section="conteudos" />} />
                 <Route path="/assistente" element={<ComingSoonPage section="assistente" />} />
                 <Route path="/hayye-care" element={<ComingSoonPage section="hayye-care" />} />
